@@ -1,0 +1,60 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "GeopoliticalForum",
+  "description": "Schema for a real-world geopolitical forum / intergovernmental body.",
+  "type": "object",
+  "required": ["id", "name", "type", "members"],
+  "properties": {
+    "id": { "type": "string", "description": "Slug identifier, e.g. 'unsc', 'nato'." },
+    "name": { "type": "string" },
+    "abbreviation": { "type": "string" },
+    "type": {
+      "type": "string",
+      "enum": ["universal", "security", "economic", "military", "regional", "cultural", "ad-hoc"]
+    },
+    "founded": { "type": "string", "description": "ISO date or year." },
+    "headquarters": { "type": "string" },
+    "mandate": { "type": "string" },
+    "decision_rule": {
+      "type": "string",
+      "description": "e.g. 'consensus', 'majority', 'qualified-majority', 'P5-veto'."
+    },
+    "voting": {
+      "type": "object",
+      "properties": {
+        "rule": { "type": "string" },
+        "veto_holders": { "type": "array", "items": { "type": "string" } },
+        "threshold": { "type": "string" }
+      }
+    },
+    "members": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name", "code"],
+        "properties": {
+          "name": { "type": "string" },
+          "code": { "type": "string", "description": "ISO 3166-1 alpha-3." },
+          "role": { "type": "string", "description": "e.g. 'permanent', 'rotating', 'observer', 'associate'." },
+          "veto_power": { "type": "boolean" },
+          "joined": { "type": "string" }
+        }
+      }
+    },
+    "observers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": { "type": "string" },
+          "code": { "type": "string" }
+        }
+      }
+    },
+    "sources": {
+      "type": "array",
+      "items": { "type": "string", "format": "uri" }
+    },
+    "last_updated": { "type": "string", "format": "date" }
+  }
+}
